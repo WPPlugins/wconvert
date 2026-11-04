@@ -1,0 +1,209 @@
+{
+  "id": "halloween-forest",
+  "name": "Halloween after dark",
+  "display_type": "popup",
+  "tier": "free",
+  "tokens": {
+    "font": "\"DM Sans\", Arial, sans-serif",
+    "heading-font": "\"Instrument Serif\", Georgia, serif",
+    "heading-weight": "400",
+    "heading-size": "4rem",
+    "text-size": "1rem",
+    "leading": "1.45",
+    "gap": ".8rem",
+    "radius": ".9rem",
+    "align": "center",
+    "shadow": "0 28px 70px -18px #0008",
+    "backdrop": "#15120f99",
+    "input-bg": "#071310ee",
+    "border": "#bfaa7e66",
+    "bg": "#061311",
+    "fg": "#fff5df",
+    "muted": "#d1d9cc",
+    "accent": "#f1b46b",
+    "accent-fg": "#15201b",
+    "width": "52rem",
+    "pad": "0",
+    "bg-image": "none",
+    "close-fg": "fg",
+    "close-bg": "input-bg",
+    "close-border": "border",
+    "close-radius": ".375rem",
+    "error-fg": "#991b1b",
+    "error-bg": "#fef2f2"
+  },
+  "tree": {
+    "v": 2,
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Offer",
+        "kind": "content",
+        "content": {
+          "type": "panel",
+          "children": [
+            {
+              "type": "split",
+              "ratio": "0.65",
+              "basis": "16rem",
+              "tokens": {
+                "gap": "2rem",
+                "align": "start"
+              },
+              "start": [
+                {
+                  "type": "stack",
+                  "children": [
+                    {
+                      "type": "eyebrow",
+                      "id": "n19",
+                      "text": "WHEN THE EVERYDAY TURNS EXTRAORDINARY",
+                      "role": "eyebrow"
+                    },
+                    {
+                      "type": "heading",
+                      "id": "n20",
+                      "text": "Good things\ncome after dark.",
+                      "role": "headline",
+                      "tokens": {
+                        "heading-size": "4rem",
+                        "tracking": "-.025em"
+                      },
+                      "narrow": {
+                        "heading-size": "2.5rem"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "n21",
+                      "text": "Curious objects, warm layers, and a little midnight magic.",
+                      "role": "body",
+                      "tokens": {
+                        "text-size": "1rem"
+                      }
+                    }
+                  ],
+                  "tokens": {
+                    "gap": "1.1rem"
+                  }
+                }
+              ],
+              "end": [
+                {
+                  "type": "panel",
+                  "children": [
+                    {
+                      "type": "eyebrow",
+                      "id": "n22",
+                      "text": "HALLOWEEN WEEK",
+                      "role": "eyebrow"
+                    },
+                    {
+                      "type": "heading",
+                      "id": "n23",
+                      "text": "30% off",
+                      "role": "headline",
+                      "tokens": {
+                        "heading-size": "3.5rem",
+                        "fg": "accent"
+                      },
+                      "narrow": {
+                        "heading-size": "2.8rem"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "id": "n24",
+                      "text": "Your invitation to the dark side.",
+                      "role": "body",
+                      "tokens": {
+                        "text-size": ".95rem"
+                      }
+                    },
+                    {
+                      "type": "code",
+                      "id": "n25",
+                      "text": "AFTERDARK30",
+                      "role": "code_value",
+                      "copy": false,
+                      "copy_label": "Copy code"
+                    },
+                    {
+                      "type": "button",
+                      "id": "n26",
+                      "label": "Shop after dark",
+                      "role": "cta_label",
+                      "action": "link"
+                    },
+                    {
+                      "type": "text",
+                      "id": "n27",
+                      "text": "Through October 31.\nSelected pieces only.",
+                      "role": "fine_print",
+                      "size": "s"
+                    }
+                  ],
+                  "tokens": {
+                    "bg": "input-bg",
+                    "pad": "1.4rem",
+                    "gap": ".9rem",
+                    "align": "center",
+                    "radius": ".5rem"
+                  },
+                  "edges": "all",
+                  "narrow": {
+                    "pad": "1.1rem",
+                    "gap": ".65rem"
+                  }
+                }
+              ],
+              "narrow": {
+                "gap": "1.25rem"
+              }
+            }
+          ],
+          "tokens": {
+            "bg-image": "url(\"artwork:f8b581ff5d6215ef4903b6d2679bbb9d0605ebd41ceabada3bc1c2a9614a8a2c.webp\")",
+            "pad": "3.5rem 2.5rem",
+            "gap": "1.5rem",
+            "radius": ".9rem",
+            "align": "start"
+          },
+          "narrow": {
+            "pad": "1.7rem 1.3rem",
+            "image-position": "70% center"
+          }
+        }
+      }
+    ],
+    "submissions": [],
+    "fonts": [
+      {
+        "family": "DM Sans",
+        "faces": [
+          {
+            "weight": 400,
+            "italic": false
+          },
+          {
+            "weight": 600,
+            "italic": false
+          },
+          {
+            "weight": 700,
+            "italic": false
+          }
+        ]
+      },
+      {
+        "family": "Instrument Serif",
+        "faces": [
+          {
+            "weight": 400,
+            "italic": false
+          }
+        ]
+      }
+    ]
+  }
+}

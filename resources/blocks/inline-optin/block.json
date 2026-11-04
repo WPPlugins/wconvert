@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "wconvert/inline-optin",
+  "title": "WConvert campaign",
+  "category": "widgets",
+  "icon": "feedback",
+  "description": "Place a published inline campaign in a page, post, sidebar, or footer.",
+  "keywords": ["wconvert", "campaign", "inline", "form", "signup", "email", "newsletter", "lead", "optin", "popup-free", "widget", "sidebar", "footer"],
+  "textdomain": "wconvert",
+  "attributes": {
+    "optinId": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false,
+    "align": false,
+    "color": false,
+    "spacing": false,
+    "typography": false,
+    "customClassName": false,
+    "anchor": false
+  },
+  "editorScript": "wconvert-inline-optin",
+  "editorStyle": "wconvert-inline-optin"
+}

@@ -1,0 +1,222 @@
+{
+  "id": "halloween-monster",
+  "name": "Halloween treat with teeth",
+  "display_type": "popup",
+  "tier": "free",
+  "tokens": {
+    "font": "\"DM Sans\", Arial, sans-serif",
+    "heading-font": "\"Archivo Black\", Arial, sans-serif",
+    "heading-weight": "400",
+    "heading-size": "2.8rem",
+    "text-size": "1rem",
+    "leading": "1.4",
+    "gap": ".8rem",
+    "radius": "1.3rem",
+    "align": "center",
+    "shadow": "0 28px 70px -18px #0008",
+    "backdrop": "#15120f99",
+    "input-bg": "#000000",
+    "border": "#6a5488",
+    "bg": "#120820",
+    "fg": "#fff8df",
+    "muted": "#e9ddff",
+    "accent": "#d7f347",
+    "accent-fg": "#160b25",
+    "width": "27rem",
+    "pad": "0",
+    "tracking": "-.04em",
+    "close-fg": "fg",
+    "close-bg": "input-bg",
+    "close-border": "border",
+    "close-radius": ".375rem",
+    "error-fg": "#fca5a5",
+    "error-bg": "#251535"
+  },
+  "tree": {
+    "v": 2,
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Offer",
+        "kind": "input",
+        "content": {
+          "type": "panel",
+          "children": [
+            {
+              "type": "eyebrow",
+              "id": "n10",
+              "text": "NO TRICKS. JUST TREATS.",
+              "role": "eyebrow"
+            },
+            {
+              "type": "heading",
+              "id": "n11",
+              "text": "Bite into\n25% off.",
+              "role": "headline",
+              "tokens": {
+                "fg": "accent",
+                "heading-size": "2.65rem",
+                "leading": "1.1"
+              },
+              "narrow": {
+                "heading-size": "2.15rem"
+              }
+            },
+            {
+              "type": "text",
+              "id": "n12",
+              "text": "Join the list. Reveal your first-order code.",
+              "role": "body",
+              "tokens": {
+                "text-size": ".95rem"
+              }
+            },
+            {
+              "type": "field",
+              "id": "n8",
+              "name": "email",
+              "label": "Email address",
+              "placeholder": "you@example.com",
+              "required": true
+            },
+            {
+              "type": "consent",
+              "id": "n9",
+              "text": "Email me offers and new arrivals. I can unsubscribe anytime.",
+              "role": "consent_text",
+              "tokens": {
+                "text-size": "1rem"
+              },
+              "hidden": true
+            },
+            {
+              "type": "text",
+              "id": "n20",
+              "role": "fine_print",
+              "text": "Offers by email. Unsubscribe anytime. %s",
+              "size": "s",
+              "link": {
+                "label": "Privacy Policy"
+              },
+              "tokens": {
+                "text-size": ".875rem"
+              }
+            },
+            {
+              "type": "button",
+              "id": "n13",
+              "label": "Reveal my treat",
+              "role": "cta_label",
+              "action": "submit",
+              "submission": "primary"
+            }
+          ],
+          "tokens": {
+            "bg-image": "url(\"artwork:9e4f7b300679c6a1290064f1f875d549969ffaa201a92ee1038072d3dd68fd5e.webp\")",
+            "pad": "11rem 2rem 3.5rem",
+            "gap": ".7rem"
+          },
+          "narrow": {
+            "pad": "10rem 1.3rem 4rem",
+            "heading-size": "2.25rem"
+          }
+        }
+      },
+      {
+        "id": "s2",
+        "name": "Received",
+        "kind": "acknowledgement",
+        "content": {
+          "type": "panel",
+          "children": [
+            {
+              "type": "eyebrow",
+              "id": "n14",
+              "text": "A LITTLE SOMETHING FOR YOU",
+              "role": "eyebrow"
+            },
+            {
+              "type": "heading",
+              "id": "n15",
+              "text": "Your treat\nis here.",
+              "role": "success_headline",
+              "tokens": {
+                "fg": "accent",
+                "heading-size": "2.6rem"
+              }
+            },
+            {
+              "type": "text",
+              "id": "n16",
+              "text": "Thanks for sharing your details. Use this code on your first order.",
+              "role": "success_body"
+            },
+            {
+              "type": "text",
+              "id": "n18",
+              "text": "First order only. Selected items.",
+              "role": "fine_print",
+              "size": "s"
+            },
+            {
+              "type": "code",
+              "id": "n17",
+              "text": "TREAT25",
+              "role": "code_value",
+              "copy": false,
+              "copy_label": "Copy code"
+            }
+          ],
+          "tokens": {
+            "bg-image": "url(\"artwork:9e4f7b300679c6a1290064f1f875d549969ffaa201a92ee1038072d3dd68fd5e.webp\")",
+            "pad": "11rem 2rem 5rem",
+            "gap": "1rem"
+          },
+          "narrow": {
+            "pad": "10rem 1.3rem 4rem"
+          }
+        }
+      }
+    ],
+    "submissions": [
+      {
+        "id": "primary",
+        "required": true,
+        "fields": [
+          "n8"
+        ],
+        "consents": [
+          "n9"
+        ]
+      }
+    ],
+    "fonts": [
+      {
+        "family": "DM Sans",
+        "faces": [
+          {
+            "weight": 400,
+            "italic": false
+          },
+          {
+            "weight": 600,
+            "italic": false
+          },
+          {
+            "weight": 700,
+            "italic": false
+          }
+        ]
+      },
+      {
+        "family": "Archivo Black",
+        "faces": [
+          {
+            "weight": 400,
+            "italic": false
+          }
+        ]
+      }
+    ]
+  }
+}

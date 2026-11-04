@@ -1,0 +1,46 @@
+{
+  "id": "prepare-a-visit",
+  "name": "Help visitors plan a visit",
+  "description": "Show event and arrival details, explain the consultation or invite a callback. Choose the relevant starting point; these are alternatives, not an automatic sequence.",
+  "cover": "services",
+  "business_types": [
+    "services"
+  ],
+  "markets": [],
+  "priority": 40,
+  "items": [
+    {
+      "setup_id": "event-calendar",
+      "stage": "any",
+      "setup_hash": "5a5a82c59f432bb57c20afc71592238bbcaa3110a80a4f4cae5d797e2d85774b",
+      "design_hash": "e444642b1b293eba712888298b4e7d7377bd912e438ebd54591d8345fa9ced53"
+    },
+    {
+      "setup_id": "accessible-visit-note",
+      "stage": "any",
+      "setup_hash": "b3effaa2322221991e3e8c18b43942dccd2caa531bc8f5eab41e255681b4c2e0",
+      "design_hash": "ea3f4be04e19cb28c0273dae3ebeb5015178a18db44d98d55968578c334682f9"
+    },
+    {
+      "setup_id": "earlier-appointment-enquiry",
+      "stage": "any",
+      "setup_hash": "eaa7854e5db0f48d00e0a17bf461a3a17538d7629f299a8fe4090a5072297839",
+      "design_hash": "700e20d55988b44f67fa535c05522dc9136a8b7e80211c57de38522c42e77e1e"
+    },
+    {
+      "setup_id": "appointment-agenda",
+      "stage": "any",
+      "setup_hash": "6416dc654801dce10cfd613fced965bd3a0b1ea491d331145ddc7a3fb22be5aa",
+      "design_hash": "75f9ab05d4028bc0116d1c2e9401ddfa0f1867e30f31a73a17a2571e82128448"
+    },
+    {
+      "setup_id": "callback-slip",
+      "stage": "any",
+      "setup_hash": "2f74ed7d30c6e3c7df2cfbefe8aaf15a57cc653afdd27b6f135fc872addcc794",
+      "design_hash": "fdee297b413173b94940049ebee5e55e9833dab9c2d144d263c8b070d13f52e5"
+    }
+  ],
+  "dependencies_current": true,
+  "revision": "f0d4c39a398f8e2ca8d07d058df3721f0a40017fe8007c901bf973e8ea8d4a60",
+  "status": "published"
+}

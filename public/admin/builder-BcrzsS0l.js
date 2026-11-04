@@ -1,0 +1,1 @@
+import{j as e}from"./main-BP_atlhK.js";import{D as t}from"./builder-CGQFgLUL.js";import"./builder-UQU3ko7W.js";function i({template:i,displayType:r}){return e.jsx(t,{size:"thumb",displayType:r,source:{live:{template:i}}})}export{i as default};

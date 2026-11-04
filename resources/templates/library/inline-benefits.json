@@ -1,0 +1,135 @@
+{
+  "id": "inline-benefits",
+  "name": "Three across, in the page",
+  "display_type": "inline",
+  "tier": "free",
+  "tokens": {
+    "bg": "#f0fdfa",
+    "fg": "#134e4a",
+    "muted": "#3f7c76",
+    "accent": "#0f766e",
+    "accent-fg": "#ffffff",
+    "border": "#c7e5df",
+    "heading-size": "1.75rem",
+    "radius": "0.75rem",
+    "pad": "2rem",
+    "gap": "1.5rem",
+    "width": "100%",
+    "align": "start",
+    "shadow": "none",
+    "tracking": "-0.02em",
+    "text-size": "1rem",
+    "leading": "1.5"
+  },
+  "tree": {
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Offer",
+        "kind": "content",
+        "content": {
+          "type": "stack",
+          "children": [
+            {
+              "type": "heading",
+              "id": "n1",
+              "role": "headline",
+              "text": "Why people order from us"
+            },
+            {
+              "type": "grid",
+              "children": [
+                {
+                  "type": "panel",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "n3",
+                      "role": "body",
+                      "text": "Free delivery over \u00a340"
+                    }
+                  ],
+                  "edges": "all",
+                  "tokens": {
+                    "bg": "#ffffff",
+                    "pad": "1rem",
+                    "radius": "0.5rem"
+                  }
+                },
+                {
+                  "type": "panel",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "n5",
+                      "role": "body",
+                      "text": "Dispatch details upfront"
+                    }
+                  ],
+                  "edges": "all",
+                  "tokens": {
+                    "bg": "#ffffff",
+                    "pad": "1rem",
+                    "radius": "0.5rem"
+                  }
+                },
+                {
+                  "type": "panel",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "n7",
+                      "role": "body",
+                      "text": "Returns for 30 days"
+                    }
+                  ],
+                  "edges": "all",
+                  "tokens": {
+                    "bg": "#ffffff",
+                    "pad": "1rem",
+                    "radius": "0.5rem"
+                  }
+                }
+              ],
+              "tokens": {
+                "gap": "0.75rem"
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "id": "n8",
+                  "role": "cta_label",
+                  "label": "Start shopping",
+                  "action": "link"
+                }
+              ],
+              "tokens": {
+                "radius": "0.5rem"
+              }
+            },
+            {
+              "type": "text",
+              "id": "n9",
+              "role": "fine_print",
+              "text": "UK mainland orders. See delivery and returns terms.",
+              "size": "s",
+              "tokens": {
+                "text-size": "1rem"
+              }
+            }
+          ],
+          "narrow": {
+            "pad": "1.25rem",
+            "heading-size": "1.5rem",
+            "gap": "1.25rem"
+          }
+        }
+      }
+    ],
+    "v": 2,
+    "submissions": []
+  }
+}

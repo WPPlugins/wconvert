@@ -1,0 +1,91 @@
+{
+  "id": "deadline-panel",
+  "name": "Deadline panel",
+  "display_type": "popup",
+  "tier": "free",
+  "tokens": {
+    "bg": "#0c0a09",
+    "fg": "#fafaf9",
+    "muted": "#a8a29e",
+    "accent": "#dc2626",
+    "accent-fg": "#ffffff",
+    "border": "#44403c",
+    "heading-size": "2rem",
+    "heading-weight": "800",
+    "tracking": "0.04em",
+    "radius": "0rem",
+    "pad": "clamp(1.25rem, 5%, 2rem)",
+    "gap": "1.25rem",
+    "width": "30rem",
+    "align": "center",
+    "shadow": "0 32px 80px -16px rgba(15, 23, 42, 0.5)",
+    "backdrop": "rgba(0, 0, 0, 0.72)",
+    "text-size": "1rem",
+    "close-fg": "fg",
+    "close-bg": "transparent",
+    "close-border": "transparent",
+    "close-radius": "0"
+  },
+  "tree": {
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Offer",
+        "kind": "content",
+        "content": {
+          "type": "stack",
+          "children": [
+            {
+              "type": "eyebrow",
+              "id": "n1",
+              "role": "eyebrow",
+              "text": "Ends soon",
+              "tokens": {
+                "text-size": "1.0834rem"
+              }
+            },
+            {
+              "type": "heading",
+              "id": "n2",
+              "role": "headline",
+              "text": "The final edit"
+            },
+            {
+              "type": "countdown",
+              "id": "n3"
+            },
+            {
+              "type": "divider",
+              "id": "n4"
+            },
+            {
+              "type": "text",
+              "id": "n5",
+              "role": "body",
+              "text": "Selected styles, reduced while the sale is open."
+            },
+            {
+              "type": "button",
+              "id": "n6",
+              "role": "cta_label",
+              "label": "Shop the sale",
+              "action": "link"
+            },
+            {
+              "type": "text",
+              "id": "n7",
+              "role": "fine_print",
+              "text": "Selected items only. Prices as marked.",
+              "size": "s",
+              "tokens": {
+                "text-size": "1.167rem"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "v": 2,
+    "submissions": []
+  }
+}

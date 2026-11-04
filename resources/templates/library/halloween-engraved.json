@@ -1,0 +1,157 @@
+{
+  "id": "halloween-engraved",
+  "name": "Halloween midnight print",
+  "display_type": "popup",
+  "tier": "free",
+  "tokens": {
+    "font": "\"DM Sans\", Arial, sans-serif",
+    "heading-font": "\"Archivo Black\", Arial, sans-serif",
+    "heading-weight": "400",
+    "heading-size": "2.5rem",
+    "text-size": "1rem",
+    "leading": "1.45",
+    "gap": ".8rem",
+    "radius": ".3rem",
+    "align": "center",
+    "shadow": "0 28px 70px -18px #0008",
+    "backdrop": "#15120f99",
+    "input-bg": "#fffaf0",
+    "border": "#ded7c8",
+    "bg": "#f47c20",
+    "fg": "#211b16",
+    "muted": "#5f5043",
+    "accent": "#a73716",
+    "accent-fg": "#fffaf0",
+    "width": "31rem",
+    "pad": "0",
+    "bg-image": "none",
+    "close-fg": "fg",
+    "close-bg": "input-bg",
+    "close-border": "border",
+    "close-radius": ".375rem",
+    "error-fg": "#991b1b",
+    "error-bg": "#fef2f2"
+  },
+  "tree": {
+    "v": 2,
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Offer",
+        "kind": "content",
+        "content": {
+          "type": "panel",
+          "children": [
+            {
+              "type": "panel",
+              "children": [
+                {
+                  "type": "eyebrow",
+                  "id": "n1",
+                  "text": "THE OCTOBER EDIT",
+                  "role": "eyebrow"
+                },
+                {
+                  "type": "heading",
+                  "id": "n2",
+                  "text": "A little dark.\nA lot to love.",
+                  "role": "headline",
+                  "tokens": {
+                    "heading-size": "2.35rem",
+                    "tracking": "-.045em",
+                    "heading-font": "\"Archivo Black\", Arial, sans-serif"
+                  },
+                  "narrow": {
+                    "heading-size": "1.7rem"
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "n3",
+                  "text": "31% off the wonderfully unusual.",
+                  "role": "body",
+                  "tokens": {
+                    "text-size": "1rem"
+                  }
+                },
+                {
+                  "type": "divider",
+                  "id": "n4"
+                },
+                {
+                  "type": "code",
+                  "id": "n5",
+                  "text": "MIDNIGHT31",
+                  "role": "code_value",
+                  "copy": false,
+                  "copy_label": "Copy code"
+                },
+                {
+                  "type": "button",
+                  "id": "n6",
+                  "label": "Explore the Halloween edit",
+                  "role": "cta_label",
+                  "action": "link"
+                },
+                {
+                  "type": "text",
+                  "id": "n7",
+                  "text": "Ends October 31. Selected items only.",
+                  "role": "fine_print",
+                  "size": "s"
+                }
+              ],
+              "tokens": {
+                "bg": "input-bg",
+                "pad": "1.8rem 1.5rem",
+                "gap": "1rem",
+                "radius": ".2rem"
+              },
+              "narrow": {
+                "pad": "1.4rem 1rem",
+                "heading-size": "1.8rem"
+              }
+            }
+          ],
+          "tokens": {
+            "bg-image": "url(\"artwork:949ce74090382ee813e8023e0d4e964ada285c1e432ad6c2d9b1150336ccebf0.webp\")",
+            "pad": "3.5rem 3rem",
+            "radius": ".3rem"
+          },
+          "narrow": {
+            "pad": "2.7rem 1.6rem"
+          }
+        }
+      }
+    ],
+    "submissions": [],
+    "fonts": [
+      {
+        "family": "DM Sans",
+        "faces": [
+          {
+            "weight": 400,
+            "italic": false
+          },
+          {
+            "weight": 600,
+            "italic": false
+          },
+          {
+            "weight": 700,
+            "italic": false
+          }
+        ]
+      },
+      {
+        "family": "Archivo Black",
+        "faces": [
+          {
+            "weight": 400,
+            "italic": false
+          }
+        ]
+      }
+    ]
+  }
+}

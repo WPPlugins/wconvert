@@ -1,0 +1,1117 @@
+{
+  "layouts": {
+    "stack": {
+      "children": "list",
+      "params": [
+        "tokens",
+        "narrow"
+      ],
+      "style_tokens": [
+        "gap",
+        "align"
+      ]
+    },
+    "row": {
+      "children": "list",
+      "params": [
+        "tokens",
+        "narrow"
+      ],
+      "style_tokens": [
+        "gap",
+        "align"
+      ]
+    },
+    "split": {
+      "children": "panes",
+      "params": [
+        "ratio",
+        "basis",
+        "tokens",
+        "narrow",
+        "narrow_layout"
+      ],
+      "choices": {
+        "basis": [
+          "12rem",
+          "16rem",
+          "20rem"
+        ],
+        "ratio": [
+          "0.35",
+          "0.5",
+          "0.65"
+        ],
+        "narrow_layout": [
+          "wrap",
+          "stack",
+          "reverse"
+        ]
+      },
+      "defaults": {
+        "basis": "12rem",
+        "ratio": "0.5",
+        "narrow_layout": "wrap"
+      },
+      "style_tokens": [
+        "gap",
+        "align"
+      ]
+    },
+    "grid": {
+      "children": "list",
+      "params": [
+        "tokens",
+        "narrow",
+        "basis",
+        "narrow_basis"
+      ],
+      "style_tokens": [
+        "gap",
+        "align"
+      ],
+      "choices": {
+        "basis": [
+          "8rem",
+          "12rem",
+          "16rem",
+          "20rem"
+        ],
+        "narrow_basis": [
+          "4rem",
+          "6rem",
+          "8rem",
+          "12rem"
+        ]
+      },
+      "defaults": {
+        "basis": "8rem",
+        "narrow_basis": "8rem"
+      }
+    },
+    "panel": {
+      "children": "list",
+      "params": [
+        "edges",
+        "min",
+        "notch",
+        "tokens",
+        "narrow",
+        "decorations",
+        "notch_position"
+      ],
+      "choices": {
+        "edges": [
+          "none",
+          "block-start",
+          "all"
+        ],
+        "min": [
+          "0",
+          "10rem",
+          "16rem",
+          "24rem"
+        ],
+        "notch": [
+          "false",
+          "true"
+        ],
+        "notch_position": [
+          "top",
+          "sides"
+        ]
+      },
+      "defaults": {
+        "edges": "none",
+        "min": "0",
+        "notch": "false",
+        "notch_position": "top"
+      },
+      "style_tokens": [
+        "gap",
+        "align",
+        "bg",
+        "fg",
+        "pad",
+        "radius",
+        "bg-image",
+        "overlay",
+        "image-position",
+        "bg-size"
+      ]
+    },
+    "media": {
+      "children": "list",
+      "params": [
+        "min",
+        "tokens",
+        "narrow",
+        "decorations"
+      ],
+      "choices": {
+        "min": [
+          "0",
+          "10rem",
+          "16rem",
+          "24rem"
+        ]
+      },
+      "defaults": {
+        "min": "0"
+      },
+      "style_tokens": [
+        "gap",
+        "align",
+        "bg",
+        "fg",
+        "pad",
+        "radius",
+        "bg-image",
+        "overlay",
+        "image-position",
+        "bg-size"
+      ]
+    }
+  },
+  "nodes": {
+    "heading": {
+      "content": [
+        "text"
+      ],
+      "copy": [
+        "text"
+      ],
+      "params": [
+        "level",
+        "size",
+        "hidden",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [
+        "headline",
+        "success_headline",
+        "wordmark",
+        "offer_amount"
+      ],
+      "choices": {
+        "level": [
+          "1",
+          "2"
+        ],
+        "size": [
+          "3xl",
+          "2xl",
+          "xl",
+          "m",
+          "s",
+          "xs"
+        ]
+      },
+      "defaults": {
+        "level": "1",
+        "size": "m"
+      },
+      "style_tokens": [
+        "heading-font",
+        "heading-size",
+        "heading-weight",
+        "tracking",
+        "fg",
+        "align",
+        "heading-leading",
+        "heading-style"
+      ]
+    },
+    "eyebrow": {
+      "content": [
+        "text"
+      ],
+      "copy": [
+        "text"
+      ],
+      "params": [
+        "hidden",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [
+        "eyebrow",
+        "wordmark"
+      ],
+      "style_tokens": [
+        "font",
+        "text-size",
+        "muted",
+        "align"
+      ]
+    },
+    "text": {
+      "content": [
+        "text",
+        "link",
+        "emphasis",
+        "italic"
+      ],
+      "copy": [
+        "text",
+        "link",
+        "emphasis",
+        "italic"
+      ],
+      "params": [
+        "size",
+        "hidden",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [
+        "body",
+        "fine_print",
+        "success_body"
+      ],
+      "choices": {
+        "size": [
+          "3xl",
+          "2xl",
+          "xl",
+          "m",
+          "s",
+          "xs"
+        ]
+      },
+      "defaults": {
+        "size": "m"
+      },
+      "style_tokens": [
+        "font",
+        "text-size",
+        "leading",
+        "fg",
+        "muted",
+        "align",
+        "text-weight"
+      ]
+    },
+    "badge": {
+      "content": [
+        "text"
+      ],
+      "copy": [
+        "text"
+      ],
+      "params": [
+        "place",
+        "hidden",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [
+        "badge"
+      ],
+      "choices": {
+        "place": [
+          "inline",
+          "corner"
+        ]
+      },
+      "defaults": {
+        "place": "inline"
+      },
+      "style_tokens": [
+        "font",
+        "text-size",
+        "accent",
+        "accent-fg",
+        "radius"
+      ]
+    },
+    "rating": {
+      "content": [
+        "text"
+      ],
+      "copy": [
+        "text"
+      ],
+      "params": [
+        "value",
+        "hidden",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [
+        "rating_text"
+      ],
+      "choices": {
+        "value": [
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "defaults": {
+        "value": "5"
+      },
+      "style_tokens": [
+        "font",
+        "text-size",
+        "accent",
+        "muted",
+        "border"
+      ]
+    },
+    "image": {
+      "content": [
+        "src",
+        "alt"
+      ],
+      "copy": [],
+      "params": [
+        "fit",
+        "shape",
+        "hidden",
+        "tokens",
+        "narrow",
+        "motion"
+      ],
+      "roles": [],
+      "choices": {
+        "fit": [
+          "cover",
+          "contain"
+        ],
+        "shape": [
+          "rect",
+          "circle"
+        ],
+        "motion": [
+          "none",
+          "arrive",
+          "breathe",
+          "drift"
+        ]
+      },
+      "defaults": {
+        "fit": "cover",
+        "shape": "rect",
+        "motion": "none"
+      },
+      "style_tokens": [
+        "radius",
+        "image-position",
+        "image-height"
+      ]
+    },
+    "icon": {
+      "content": [],
+      "copy": [],
+      "params": [
+        "name",
+        "hidden",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [],
+      "choices": {
+        "name": [
+          "check",
+          "star",
+          "bolt",
+          "gift",
+          "clock",
+          "truck"
+        ]
+      },
+      "defaults": {
+        "name": "check"
+      },
+      "style_tokens": [
+        "accent",
+        "text-size",
+        "align"
+      ]
+    },
+    "divider": {
+      "content": [],
+      "copy": [],
+      "params": [
+        "hidden",
+        "tokens",
+        "narrow",
+        "pattern"
+      ],
+      "roles": [],
+      "style_tokens": [
+        "border"
+      ],
+      "choices": {
+        "pattern": [
+          "solid",
+          "dashed"
+        ]
+      },
+      "defaults": {
+        "pattern": "solid"
+      }
+    },
+    "countdown": {
+      "content": [
+        "days_label",
+        "hours_label",
+        "minutes_label",
+        "seconds_label"
+      ],
+      "copy": [
+        "days_label",
+        "hours_label",
+        "minutes_label",
+        "seconds_label"
+      ],
+      "params": [
+        "layout",
+        "hidden",
+        "tokens",
+        "narrow",
+        "density",
+        "precision"
+      ],
+      "roles": [
+        "countdown_units"
+      ],
+      "style_tokens": [
+        "font",
+        "text-size",
+        "fg",
+        "heading-weight",
+        "tracking",
+        "border",
+        "radius",
+        "input-bg",
+        "countdown-size"
+      ],
+      "choices": {
+        "layout": [
+          "line",
+          "boxes"
+        ]
+      },
+      "defaults": {
+        "layout": "line"
+      }
+    },
+    "code": {
+      "content": [
+        "text",
+        "copy_label",
+        "copied_label",
+        "copy_failed_label",
+        "apply_label",
+        "apply_href"
+      ],
+      "copy": [
+        "text",
+        "copy_label",
+        "copied_label",
+        "copy_failed_label",
+        "apply_label"
+      ],
+      "params": [
+        "hidden",
+        "tokens",
+        "narrow",
+        "copy",
+        "layout",
+        "appearance"
+      ],
+      "roles": [
+        "code_value"
+      ],
+      "style_tokens": [
+        "text-size",
+        "fg",
+        "border",
+        "radius",
+        "accent",
+        "accent-fg",
+        "gap",
+        "align"
+      ],
+      "choices": {
+        "copy": [
+          "false",
+          "true"
+        ],
+        "layout": [
+          "stack",
+          "inline"
+        ],
+        "appearance": [
+          "boxed",
+          "plain"
+        ]
+      },
+      "defaults": {
+        "layout": "stack",
+        "copy": "false",
+        "appearance": "boxed"
+      }
+    },
+    "field": {
+      "content": [
+        "label",
+        "placeholder",
+        "options"
+      ],
+      "copy": [
+        "label",
+        "placeholder",
+        "options"
+      ],
+      "params": [
+        "name",
+        "required",
+        "phone_country",
+        "phone_dropdown",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [],
+      "choices": {
+        "phone_country": [
+          "site"
+        ],
+        "phone_dropdown": [
+          "true",
+          "false"
+        ],
+        "required": [
+          "true",
+          "false"
+        ]
+      },
+      "defaults": {
+        "phone_country": "site",
+        "phone_dropdown": "true",
+        "required": "false"
+      },
+      "style_tokens": [
+        "font",
+        "text-size",
+        "fg",
+        "muted",
+        "input-bg",
+        "border",
+        "radius",
+        "placeholder"
+      ]
+    },
+    "question": {
+      "content": [
+        "label",
+        "help",
+        "options"
+      ],
+      "copy": [],
+      "params": [
+        "answer_type",
+        "required",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [],
+      "choices": {
+        "answer_type": [
+          "single",
+          "multi",
+          "text"
+        ],
+        "required": [
+          "true",
+          "false"
+        ]
+      },
+      "defaults": {
+        "answer_type": "single",
+        "required": "false"
+      },
+      "style_tokens": [
+        "font",
+        "text-size",
+        "fg",
+        "muted",
+        "input-bg",
+        "border",
+        "radius"
+      ]
+    },
+    "button": {
+      "content": [
+        "label",
+        "href"
+      ],
+      "copy": [
+        "label"
+      ],
+      "params": [
+        "action",
+        "tokens",
+        "narrow",
+        "submission",
+        "icon"
+      ],
+      "roles": [
+        "cta_label",
+        "next_label",
+        "back_label",
+        "skip_label",
+        "close_label"
+      ],
+      "style_tokens": [
+        "font",
+        "text-size",
+        "accent",
+        "accent-fg",
+        "radius",
+        "align"
+      ],
+      "choices": {
+        "action": [
+          "next",
+          "back",
+          "submit",
+          "skip",
+          "close",
+          "link"
+        ],
+        "icon": [
+          "none",
+          "arrow"
+        ]
+      },
+      "defaults": {
+        "action": "next",
+        "icon": "none"
+      }
+    },
+    "consent": {
+      "content": [
+        "text",
+        "link",
+        "emphasis",
+        "italic"
+      ],
+      "copy": [
+        "text",
+        "link",
+        "emphasis",
+        "italic"
+      ],
+      "params": [
+        "hidden",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [
+        "consent_text"
+      ],
+      "style_tokens": [
+        "font",
+        "text-size",
+        "muted",
+        "accent",
+        "leading"
+      ]
+    },
+    "followup": {
+      "content": [
+        "label",
+        "href"
+      ],
+      "copy": [
+        "label",
+        "href"
+      ],
+      "params": [
+        "hidden",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [
+        "success_action"
+      ],
+      "style_tokens": [
+        "font",
+        "text-size",
+        "accent",
+        "accent-fg",
+        "radius",
+        "align"
+      ]
+    },
+    "products": {
+      "content": [],
+      "copy": [],
+      "params": [
+        "action",
+        "source",
+        "context",
+        "main_product_id",
+        "product_ids",
+        "exclude_cart",
+        "tokens",
+        "narrow"
+      ],
+      "roles": [],
+      "style_tokens": [
+        "font",
+        "text-size",
+        "accent",
+        "accent-fg",
+        "radius",
+        "align"
+      ],
+      "choices": {
+        "source": [
+          "selected",
+          "cross_sells"
+        ],
+        "action": [
+          "link",
+          "add_to_cart"
+        ]
+      },
+      "defaults": {
+        "source": "selected",
+        "action": "link"
+      }
+    }
+  },
+  "identity": "id",
+  "tokens": {
+    "bg": "#ffffff",
+    "fg": "#111827",
+    "muted": "#6b7280",
+    "accent": "#2563eb",
+    "accent-fg": "#ffffff",
+    "border": "#e5e7eb",
+    "input-bg": "#ffffff",
+    "font": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "heading-font": "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+    "heading-size": "1.5rem",
+    "heading-weight": "700",
+    "tracking": "normal",
+    "text-size": "1rem",
+    "leading": "1.5",
+    "radius": "0.5rem",
+    "pad": "1.5rem",
+    "gap": "0.75rem",
+    "width": "28rem",
+    "align": "start",
+    "bg-image": "none",
+    "image-position": "center",
+    "overlay": "rgba(0, 0, 0, 0)",
+    "shadow": "0 18px 50px -12px rgba(15, 23, 42, 0.35)",
+    "motion": "200ms",
+    "backdrop": "rgba(15, 23, 42, 0.55)",
+    "close-fg": "#1f2937",
+    "close-bg": "#ffffff",
+    "close-border": "#64748b",
+    "close-radius": "50%",
+    "error-fg": "#991b1b",
+    "error-bg": "#fef2f2",
+    "heading-leading": "1.12",
+    "heading-style": "normal",
+    "image-height": "auto",
+    "bg-size": "cover",
+    "countdown-size": "1.35rem",
+    "close-inset": ".5rem",
+    "placeholder": "#757575",
+    "text-weight": "400"
+  },
+  "roles": [
+    "headline",
+    "offer_amount",
+    "body",
+    "fine_print",
+    "eyebrow",
+    "badge",
+    "rating_text",
+    "cta_label",
+    "consent_text",
+    "success_headline",
+    "success_body",
+    "code_value",
+    "wordmark",
+    "email_label",
+    "email_placeholder",
+    "name_label",
+    "name_placeholder",
+    "phone_label",
+    "phone_placeholder",
+    "interest_label",
+    "interest_placeholder",
+    "interest_options",
+    "success_action",
+    "next_label",
+    "back_label",
+    "skip_label",
+    "close_label",
+    "countdown_units"
+  ],
+  "authored_roles": [
+    "code_value",
+    "wordmark"
+  ],
+  "fields": [
+    "email",
+    "name",
+    "phone",
+    "interest"
+  ],
+  "schemes": [
+    "http",
+    "https",
+    "mailto"
+  ],
+  "referable": [
+    "bg",
+    "fg",
+    "muted",
+    "accent",
+    "accent-fg",
+    "border",
+    "input-bg"
+  ],
+  "narrow": "24rem",
+  "choices": {
+    "align": [
+      "start",
+      "center",
+      "end"
+    ],
+    "heading-weight": [
+      "400",
+      "600",
+      "700",
+      "800"
+    ],
+    "tracking": [
+      "-0.02em",
+      "normal",
+      "0.04em",
+      "0.1em"
+    ],
+    "leading": [
+      "1.3",
+      "1.5",
+      "1.7"
+    ],
+    "motion": [
+      "0ms",
+      "120ms",
+      "200ms",
+      "400ms"
+    ],
+    "shadow": [
+      "none",
+      "0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.1)",
+      "0 4px 12px -2px rgba(15, 23, 42, 0.12), 0 12px 32px -8px rgba(15, 23, 42, 0.18)",
+      "0 18px 50px -12px rgba(15, 23, 42, 0.35)",
+      "0 32px 80px -16px rgba(15, 23, 42, 0.5)"
+    ],
+    "font": [
+      "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "Georgia, 'Times New Roman', Times, serif",
+      "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    ],
+    "heading-font": [
+      "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+      "'Helvetica Neue', Helvetica, Arial, sans-serif",
+      "Georgia, 'Times New Roman', Times, serif",
+      "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    ],
+    "image-position": [
+      "left top",
+      "center top",
+      "right top",
+      "left center",
+      "center",
+      "right center",
+      "left bottom",
+      "center bottom",
+      "right bottom"
+    ],
+    "close-radius": [
+      "50%",
+      "0.375rem",
+      "0"
+    ],
+    "heading-style": [
+      "normal",
+      "italic"
+    ],
+    "bg-size": [
+      "cover",
+      "contain",
+      "100% auto"
+    ],
+    "text-weight": [
+      "400",
+      "600",
+      "700",
+      "900",
+      "950"
+    ]
+  },
+  "facets": {
+    "shape": [
+      "stack",
+      "row",
+      "split",
+      "grid",
+      "panel",
+      "media"
+    ],
+    "captures": [
+      "email",
+      "name",
+      "phone",
+      "interest"
+    ],
+    "has_image": [
+      "true"
+    ]
+  },
+  "token_groups": {
+    "color": [
+      "bg",
+      "fg",
+      "muted",
+      "accent",
+      "accent-fg",
+      "border",
+      "input-bg",
+      "backdrop",
+      "error-fg",
+      "error-bg",
+      "placeholder"
+    ],
+    "type": [
+      "font",
+      "text-size",
+      "leading",
+      "countdown-size",
+      "text-weight"
+    ],
+    "space": [
+      "width",
+      "pad",
+      "gap",
+      "radius",
+      "align"
+    ],
+    "close": [
+      "close-radius",
+      "close-fg",
+      "close-bg",
+      "close-border",
+      "close-inset"
+    ],
+    "other": [],
+    "heading": [
+      "heading-font",
+      "heading-size",
+      "heading-weight",
+      "tracking",
+      "heading-leading",
+      "heading-style"
+    ],
+    "image": [
+      "bg-image",
+      "image-position",
+      "overlay",
+      "image-height",
+      "bg-size"
+    ],
+    "effects": [
+      "shadow",
+      "motion"
+    ]
+  },
+  "token_controls": {
+    "bg-image": "image",
+    "overlay": "gradient",
+    "pad": "spacing",
+    "shadow": "shadow",
+    "image-position": "position",
+    "align": "alignment"
+  },
+  "field_options": {
+    "max_items": 12,
+    "value_pattern": "^[a-z][a-z0-9_-]{0,47}$",
+    "label_max_length": 120
+  },
+  "flow": {
+    "tree_version": 2,
+    "capability": "capture-journey:1",
+    "screen_kinds": [
+      "content",
+      "input",
+      "result",
+      "acknowledgement"
+    ],
+    "actions": [
+      "next",
+      "back",
+      "submit",
+      "skip",
+      "close",
+      "link"
+    ],
+    "capture_purposes": [
+      "request",
+      "email_marketing",
+      "sms_marketing"
+    ],
+    "limits": {
+      "max_pre_acknowledgement_screens": 6,
+      "max_submissions": 2
+    }
+  },
+  "decorations": {
+    "kinds": [
+      "bat",
+      "eyes",
+      "sparkle",
+      "equalizer",
+      "rings",
+      "pixel",
+      "bubbles",
+      "balloon",
+      "barcode",
+      "halo"
+    ],
+    "motions": [
+      "none",
+      "float",
+      "flap",
+      "blink",
+      "drift",
+      "pulse",
+      "levels",
+      "arrive"
+    ],
+    "colors": [
+      "fg",
+      "accent",
+      "muted",
+      "accent-fg"
+    ],
+    "max_items": 8
+  },
+  "google_fonts": {
+    "max_families": 4,
+    "max_faces": 12
+  }
+}

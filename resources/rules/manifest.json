@@ -1,0 +1,501 @@
+{
+  "targeting": {
+    "post": {
+      "kind": "page",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "value": {
+          "control": "post_id",
+          "authored": true
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": null,
+      "substitute": null,
+      "negatable": false
+    },
+    "singular": {
+      "kind": "page",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "value": {
+          "control": "post_type"
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": null,
+      "substitute": null,
+      "negatable": false
+    },
+    "archive": {
+      "kind": "page",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "value": {
+          "control": "post_type"
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": null,
+      "substitute": null,
+      "negatable": false
+    },
+    "term": {
+      "kind": "page",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "value": {
+          "control": "term_id",
+          "authored": true
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": null,
+      "substitute": null,
+      "negatable": false
+    },
+    "url": {
+      "kind": "page",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "value": {
+          "control": "path_glob"
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": null,
+      "substitute": null,
+      "negatable": false
+    },
+    "role": {
+      "kind": "visitor",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "value": {
+          "control": "role_set"
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": null,
+      "substitute": null,
+      "negatable": true
+    },
+    "logged_in": {
+      "kind": "visitor",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "value": {
+          "control": "boolean"
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": null,
+      "substitute": null,
+      "negatable": false
+    }
+  },
+  "triggers": {
+    "page_load": {
+      "kind": "trigger",
+      "tier": "free",
+      "requires": null,
+      "params": {},
+      "presets": {},
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": false,
+      "signal": "threshold"
+    },
+    "time_on_page": {
+      "kind": "trigger",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "seconds": {
+          "control": "seconds"
+        }
+      },
+      "presets": {
+        "after_a_moment": {
+          "seconds": 5
+        },
+        "after_a_read": {
+          "seconds": 15
+        }
+      },
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": false,
+      "signal": "threshold"
+    },
+    "scroll_depth": {
+      "kind": "trigger",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "percent": {
+          "control": "percent"
+        }
+      },
+      "presets": {
+        "halfway_down": {
+          "percent": 50
+        },
+        "near_the_end": {
+          "percent": 80
+        }
+      },
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": false,
+      "signal": "threshold"
+    },
+    "click_element": {
+      "kind": "trigger",
+      "tier": "pro",
+      "requires": null,
+      "params": {
+        "selector": {
+          "control": "selector",
+          "authored": true
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": false,
+      "signal": "gesture"
+    },
+    "exit_intent": {
+      "kind": "trigger",
+      "tier": "pro",
+      "requires": null,
+      "params": {},
+      "presets": {},
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": {
+        "type": "time_on_page",
+        "seconds": 15
+      },
+      "negatable": false,
+      "signal": "gesture"
+    },
+    "scroll_up": {
+      "kind": "trigger",
+      "tier": "pro",
+      "requires": null,
+      "params": {},
+      "presets": {},
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": {
+        "type": "scroll_depth",
+        "percent": 50
+      },
+      "negatable": false,
+      "signal": "gesture"
+    },
+    "inactivity": {
+      "kind": "trigger",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "seconds": {
+          "control": "seconds"
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": false,
+      "signal": "state"
+    }
+  },
+  "conditions": {
+    "ad_blocking": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": null,
+      "params": {
+        "value": {
+          "control": "enum",
+          "options": [
+            "detected",
+            "not_detected"
+          ]
+        }
+      },
+      "presets": {},
+      "consent_category": null,
+      "on_absence": "suspend",
+      "substitute": null,
+      "negatable": false
+    },
+    "device": {
+      "kind": "condition",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "in": {
+          "control": "device_set",
+          "options": [
+            "mobile",
+            "tablet",
+            "desktop"
+          ]
+        }
+      },
+      "presets": {
+        "mobile_only": {
+          "in": [
+            "mobile"
+          ]
+        },
+        "not_on_mobile": {
+          "in": [
+            "tablet",
+            "desktop"
+          ]
+        },
+        "desktop_only": {
+          "in": [
+            "desktop"
+          ]
+        }
+      },
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": true
+    },
+    "time_of_day": {
+      "kind": "condition",
+      "tier": "free",
+      "requires": null,
+      "params": {
+        "between": {
+          "control": "hours"
+        }
+      },
+      "presets": {
+        "office_hours": {
+          "between": "09:00-17:00"
+        },
+        "evenings": {
+          "between": "18:00-00:00"
+        }
+      },
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": true
+    },
+    "query_param": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": null,
+      "params": {
+        "key": {
+          "control": "text"
+        },
+        "value": {
+          "control": "text_set"
+        }
+      },
+      "presets": {
+        "utm_source": {
+          "key": "utm_source"
+        },
+        "utm_medium": {
+          "key": "utm_medium"
+        },
+        "utm_campaign": {
+          "key": "utm_campaign"
+        }
+      },
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": true
+    },
+    "referrer": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": null,
+      "params": {
+        "in": {
+          "control": "referrer_set",
+          "options": [
+            "direct",
+            "search",
+            "social"
+          ]
+        }
+      },
+      "presets": {
+        "from_search": {
+          "in": [
+            "search"
+          ]
+        },
+        "from_social": {
+          "in": [
+            "social"
+          ]
+        },
+        "arrived_directly": {
+          "in": [
+            "direct"
+          ]
+        }
+      },
+      "consent_category": null,
+      "on_absence": "drop",
+      "substitute": null,
+      "negatable": true
+    },
+    "cart_has_items": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": "woocommerce",
+      "params": {},
+      "presets": {},
+      "consent_category": "functional",
+      "on_absence": "suspend",
+      "substitute": null,
+      "negatable": true
+    },
+    "cart_value_min": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": "woocommerce",
+      "params": {
+        "amount": {
+          "control": "amount",
+          "authored": true
+        }
+      },
+      "presets": {},
+      "consent_category": "functional",
+      "on_absence": "suspend",
+      "substitute": null,
+      "negatable": true
+    },
+    "cart_products": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": "woocommerce",
+      "params": {
+        "ids": {
+          "control": "product_set",
+          "authored": true
+        },
+        "operator": {
+          "control": "enum",
+          "options": [
+            "any",
+            "all",
+            "none"
+          ]
+        }
+      },
+      "presets": {},
+      "consent_category": "functional",
+      "on_absence": "suspend",
+      "substitute": null,
+      "negatable": false
+    },
+    "cart_categories": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": "woocommerce",
+      "params": {
+        "ids": {
+          "control": "category_set",
+          "authored": true
+        },
+        "operator": {
+          "control": "enum",
+          "options": [
+            "any",
+            "all",
+            "none"
+          ]
+        },
+        "descendants": {
+          "control": "boolean"
+        }
+      },
+      "presets": {},
+      "consent_category": "functional",
+      "on_absence": "suspend",
+      "substitute": null,
+      "negatable": false
+    },
+    "cart_quantity": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": "woocommerce",
+      "params": {
+        "range": {
+          "control": "quantity_range",
+          "authored": true
+        }
+      },
+      "presets": {},
+      "consent_category": "functional",
+      "on_absence": "suspend",
+      "substitute": null,
+      "negatable": true
+    },
+    "cart_amount": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": "woocommerce",
+      "params": {
+        "range": {
+          "control": "money_range",
+          "authored": true
+        }
+      },
+      "presets": {},
+      "consent_category": "functional",
+      "on_absence": "suspend",
+      "substitute": null,
+      "negatable": true
+    }
+  },
+  "requirements": {
+    "products_ready": {
+      "kind": "condition",
+      "tier": "pro",
+      "requires": "woocommerce",
+      "params": {},
+      "presets": {},
+      "consent_category": "functional",
+      "on_absence": "suspend",
+      "substitute": null,
+      "negatable": false
+    }
+  }
+}

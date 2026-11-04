@@ -1,0 +1,224 @@
+{
+  "id": "quieter-frequency",
+  "name": "A quieter frequency",
+  "display_type": "popup",
+  "tier": "free",
+  "tokens": {
+    "bg": "#292337",
+    "fg": "#fcf9ff",
+    "muted": "#ded4e8",
+    "accent": "#eadcf7",
+    "accent-fg": "#292337",
+    "border": "#6f627f",
+    "input-bg": "#ffffff",
+    "font": "system-ui, sans-serif",
+    "heading-font": "system-ui, sans-serif",
+    "heading-size": "1.875rem",
+    "heading-weight": "650",
+    "tracking": "-0.025em",
+    "text-size": "1rem",
+    "leading": "1.5",
+    "radius": "0.875rem",
+    "pad": "0",
+    "gap": "0",
+    "width": "28rem",
+    "shadow": "0 25px 50px -30px rgba(35, 22, 60, 0.6)",
+    "backdrop": "rgba(24, 25, 41, 0.62)",
+    "close-fg": "fg",
+    "close-bg": "transparent",
+    "close-border": "transparent",
+    "error-fg": "#ffb1a8",
+    "error-bg": "#3a2533"
+  },
+  "tree": {
+    "steps": [
+      {
+        "id": "s1",
+        "name": "Details",
+        "kind": "input",
+        "content": {
+          "type": "panel",
+          "tokens": {
+            "pad": "3.25rem 1.75rem 1.75rem",
+            "gap": "1.5rem"
+          },
+          "narrow": {
+            "pad": "3.25rem 1.25rem 1.25rem",
+            "gap": "1.25rem"
+          },
+          "children": [
+            {
+              "type": "stack",
+              "tokens": {
+                "gap": "0.62rem"
+              },
+              "children": [
+                {
+                  "type": "eyebrow",
+                  "id": "n3",
+                  "role": "eyebrow",
+                  "text": "Good finds, off the clock",
+                  "tokens": {
+                    "text-size": "1.167rem"
+                  }
+                },
+                {
+                  "type": "heading",
+                  "id": "n4",
+                  "role": "headline",
+                  "text": "The internet\ncan wait."
+                },
+                {
+                  "type": "text",
+                  "id": "n5",
+                  "role": "body",
+                  "text": "Five good finds on music, design and slower living.\nA short letter for the end of your Sunday."
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "tokens": {
+                "gap": "0.7rem",
+                "radius": "0.31rem"
+              },
+              "children": [
+                {
+                  "type": "field",
+                  "id": "n9",
+                  "name": "email",
+                  "label": "Email address",
+                  "placeholder": "you@example.com",
+                  "required": true,
+                  "tokens": {
+                    "fg": "#30243e",
+                    "muted": "#e7def0",
+                    "border": "#93859f",
+                    "radius": "0.375rem"
+                  }
+                },
+                {
+                  "type": "consent",
+                  "id": "n10",
+                  "role": "consent_text",
+                  "hidden": true,
+                  "text": "Send me the Sunday letter. %s",
+                  "link": {
+                    "label": "Privacy Policy"
+                  },
+                  "tokens": {
+                    "text-size": "1.125rem"
+                  }
+                },
+                {
+                  "type": "button",
+                  "id": "n11",
+                  "role": "cta_label",
+                  "label": "Join the Sunday letter",
+                  "action": "submit",
+                  "submission": "primary",
+                  "tokens": {
+                    "radius": "0.375rem"
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "n12",
+                  "size": "s",
+                  "role": "fine_print",
+                  "text": "One email a week from after hours.\nUnsubscribe whenever you like.",
+                  "tokens": {
+                    "text-size": "1.167rem"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "s2",
+        "name": "Received",
+        "kind": "acknowledgement",
+        "content": {
+          "type": "panel",
+          "tokens": {
+            "pad": "3.25rem 1.75rem 1.75rem",
+            "gap": "1.5rem"
+          },
+          "narrow": {
+            "pad": "3.25rem 1.25rem 1.25rem",
+            "gap": "1.25rem"
+          },
+          "children": [
+            {
+              "type": "stack",
+              "tokens": {
+                "gap": "0.62rem"
+              },
+              "children": [
+                {
+                  "type": "row",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "n22",
+                      "name": "check",
+                      "tokens": {
+                        "accent": "#eadcf7"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "eyebrow",
+                  "id": "n25",
+                  "role": "eyebrow",
+                  "text": "Next on the dial",
+                  "tokens": {
+                    "text-size": "1.167rem"
+                  }
+                },
+                {
+                  "type": "heading",
+                  "id": "n23",
+                  "role": "success_headline",
+                  "text": "Request received"
+                },
+                {
+                  "type": "text",
+                  "id": "n24",
+                  "role": "success_body",
+                  "text": "Thank you for requesting the Sunday letter. We have received your details."
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "n27",
+              "size": "s",
+              "role": "fine_print",
+              "text": "One email each Sunday. Unsubscribe at any time.",
+              "tokens": {
+                "text-size": "1.167rem"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "v": 2,
+    "submissions": [
+      {
+        "id": "primary",
+        "required": true,
+        "fields": [
+          "n9"
+        ],
+        "consents": [
+          "n10"
+        ]
+      }
+    ]
+  }
+}

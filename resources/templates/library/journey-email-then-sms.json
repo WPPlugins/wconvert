@@ -1,0 +1,187 @@
+{
+  "id": "journey-email-then-sms",
+  "name": "Email with optional SMS",
+  "display_type": "popup",
+  "tier": "free",
+  "tokens": {
+    "bg": "#f5f1e8",
+    "fg": "#383144",
+    "muted": "#383144",
+    "accent": "#69547c",
+    "accent-fg": "#ffffff",
+    "border": "#cec8bd",
+    "input-bg": "#ffffff",
+    "heading-font": "Georgia, serif",
+    "heading-weight": "400",
+    "heading-size": "2rem",
+    "text-size": "1rem",
+    "tracking": "-0.035em",
+    "leading": "1.5",
+    "pad": "3.5rem 1.75rem 1.75rem",
+    "gap": "1rem",
+    "radius": "0.75rem",
+    "width": "29rem",
+    "shadow": "0 24px 64px -20px rgba(20,30,25,.3)"
+  },
+  "tree": {
+    "v": 2,
+    "submissions": [
+      {
+        "id": "email-signup",
+        "required": true,
+        "fields": [
+          "n2"
+        ],
+        "consents": [
+          "n3"
+        ]
+      },
+      {
+        "id": "sms-signup",
+        "required": false,
+        "fields": [
+          "n7"
+        ],
+        "consents": [
+          "n8"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "email",
+        "name": "Email signup",
+        "kind": "input",
+        "content": {
+          "type": "stack",
+          "children": [
+            {
+              "type": "heading",
+              "id": "n1",
+              "role": "headline",
+              "text": "Get our email updates"
+            },
+            {
+              "type": "field",
+              "id": "n2",
+              "name": "email",
+              "label": "Email address",
+              "required": true,
+              "tokens": {
+                "border": "#92856c"
+              },
+              "placeholder": "you@example.com"
+            },
+            {
+              "type": "consent",
+              "id": "n3",
+              "role": "consent_text",
+              "hidden": true,
+              "text": "Email me news and offers."
+            },
+            {
+              "type": "button",
+              "id": "n4",
+              "role": "cta_label",
+              "label": "Sign up for email",
+              "action": "submit",
+              "submission": "email-signup"
+            }
+          ]
+        }
+      },
+      {
+        "id": "sms",
+        "name": "Optional SMS signup",
+        "kind": "input",
+        "content": {
+          "type": "stack",
+          "children": [
+            {
+              "type": "heading",
+              "id": "n5",
+              "role": "headline",
+              "text": "Would you also like text updates?"
+            },
+            {
+              "type": "text",
+              "id": "n6",
+              "role": "body",
+              "text": "Your email signup request was received. This next step is optional."
+            },
+            {
+              "type": "field",
+              "id": "n7",
+              "name": "phone",
+              "label": "Phone number",
+              "required": true,
+              "tokens": {
+                "border": "#92856c"
+              }
+            },
+            {
+              "type": "consent",
+              "id": "n8",
+              "role": "consent_text",
+              "hidden": true,
+              "text": "Send me news and offers by text message."
+            },
+            {
+              "type": "button",
+              "id": "n10",
+              "role": "cta_label",
+              "label": "Sign up for SMS",
+              "action": "submit",
+              "submission": "sms-signup"
+            },
+            {
+              "type": "button",
+              "id": "n11",
+              "role": "skip_label",
+              "label": "Finish without SMS",
+              "action": "skip",
+              "submission": "sms-signup",
+              "tokens": {
+                "accent": "transparent",
+                "accent-fg": "fg"
+              }
+            },
+            {
+              "type": "button",
+              "id": "n9",
+              "role": "back_label",
+              "label": "Change email",
+              "action": "back",
+              "tokens": {
+                "accent": "transparent",
+                "accent-fg": "fg"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "received",
+        "name": "Acknowledgement",
+        "kind": "acknowledgement",
+        "content": {
+          "type": "stack",
+          "children": [
+            {
+              "type": "heading",
+              "id": "n12",
+              "role": "success_headline",
+              "text": "Details received"
+            },
+            {
+              "type": "text",
+              "id": "n13",
+              "role": "success_body",
+              "text": "Thank you. We have received the details you submitted."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
