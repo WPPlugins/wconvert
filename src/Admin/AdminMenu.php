@@ -21,8 +21,10 @@ defined('ABSPATH') || exit;
  * is React, rendered from the Vite build; PHP's whole job here is to reserve
  * the page and put the bundle on it.
  *
- * Its submenu is WConvert → Campaigns, then WConvert → Help. Both are this one
- * page; Help's slug is a URL to it at `#help` (Pro adds License after it).
+ * Its submenu is WConvert → Campaigns, Analytics, Leads, Settings and Help
+ * (Pro adds License after Help). All five are this one page: Campaigns is its
+ * slug, and the others are URLs to it at their hash route (`#analytics`,
+ * `#leads`, `#settings`, `#help`) — ADR 0176.
  *
  * @since 0.1.0
  */
@@ -43,6 +45,15 @@ final class AdminMenu
 
     /** The Help page, as this one admin page with a hash. */
     public const HELP_HREF = 'admin.php?page=' . self::SLUG . '#help';
+
+    /**
+     * The screen, or one of its hash routes (`nav.ts`), relative to wp-admin.
+     * The one place PHP spells the slug and a section together (ADR 0176).
+     */
+    public static function href(string $route = ''): string
+    {
+        return 'admin.php?page=' . self::SLUG . ($route === '' ? '' : '#' . $route);
+    }
 
     /**
      * The handle the admin bundle is registered under.
@@ -123,17 +134,22 @@ final class AdminMenu
     }
 
     /**
-     * WConvert → Campaigns, then WConvert → Help.
+     * WConvert → Campaigns, Analytics, Leads, Settings, Help.
      *
      * The first entry repeats the top level's slug, which is how WordPress
      * renames the submenu's automatic first item: without it the list would
-     * open on a second "WConvert". Help's slug is a URL, so WordPress links it
-     * as written. Both entries are one page, so which is `current` is decided
-     * in the browser from the hash (`shell/menuHighlight.ts`).
+     * open on a second "WConvert". The others are URLs to the same screen's
+     * hash routes (`nav.ts`), so WordPress links them as written and a new
+     * user finds every section from the sidebar too (ADR 0176). All five are
+     * one page, so which is `current` is decided in the browser from the hash
+     * (`shell/menuHighlight.ts`).
      */
     public function registerSubmenu(): void
     {
         add_submenu_page(self::SLUG, __('Campaigns', 'wconvert'), __('Campaigns', 'wconvert'), 'manage_options', self::SLUG);
+        add_submenu_page(self::SLUG, __('Analytics', 'wconvert'), __('Analytics', 'wconvert'), 'manage_options', self::href('analytics'));
+        add_submenu_page(self::SLUG, __('Leads', 'wconvert'), __('Leads', 'wconvert'), 'manage_options', self::href('leads'));
+        add_submenu_page(self::SLUG, __('Settings', 'wconvert'), __('Settings', 'wconvert'), 'manage_options', self::href('settings'));
         add_submenu_page(self::SLUG, __('Help', 'wconvert'), __('Help', 'wconvert'), 'manage_options', self::HELP_HREF);
     }
 
@@ -259,6 +275,10 @@ final class AdminMenu
             // The contextual Pro hints, and whether they say "Activate it" (ADR 0147).
             'proHints' => ProHints::shown($pro),
             'proInstalledInactive' => ProHints::proInstalledInactive($pro),
+            // Whether any campaign was ever published (ADR 0176's `first_publish`
+            // milestone). Until one is, the editor's header leads through the
+            // Display rules and Destinations tabs before Review (ADR 0178).
+            'firstPublished' => function_exists('get_option') && (new \WConvert\Milestone\MilestoneStore(new \WConvert\Storage\WpOptionStore()))->firstPublish() !== null,
             // Registered by Pro's journeys module, never inferred from a tier:
             // the builder offers questions, results and paths only where the
             // code that draws them is on disk (ADR 0116).
@@ -345,6 +365,8 @@ final class AdminMenu
             // test impossible, so this is `ready` or `locked` and the `locked`
             // card names {@see self::VARIANT_MODULE}'s tier.
             'variants' => self::whetherTestsCanRun($manifest, $pro),
+            // The getting-started checklist's one stored fact (ADR 0176).
+            'checklistHidden' => (new \WConvert\Onboarding\ChecklistDismissal())->hidden(get_current_user_id()),
         ];
     }
 

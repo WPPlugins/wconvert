@@ -144,6 +144,8 @@ final class CoreServiceProvider implements ServiceProvider
         DashboardController::class,
         MonthlyTargetsController::class,
         MilestoneController::class,
+        \WConvert\Rest\ReportController::class,
+        \WConvert\Rest\GettingStartedController::class,
         DestinationController::class,
         PrivacyController::class,
         \WConvert\Rest\ProtectionController::class,
@@ -269,6 +271,7 @@ final class CoreServiceProvider implements ServiceProvider
                 $fingerprint,
                 [],
                 static fn (): array => $c->resolve(OptinRepository::class)->designReferences(),
+                static fn (): \WConvert\Template\DesignWords => $c->resolve(TemplateCatalog::class)->words(),
             );
         });
         $container->register(\WConvert\Template\Catalog\CatalogTransport::class, static fn () => new WpCatalogTransport());
@@ -286,7 +289,8 @@ final class CoreServiceProvider implements ServiceProvider
             static fn (): array => ['woocommerce' => class_exists('WooCommerce')],
             null,
             static fn (): array => $c->resolve(TemplateVocabulary::class)->facets(),
-            static fn (): string => determine_locale(),
+            // The site's language, not the administrator's: these words reach its visitors (ADR 0183).
+            static fn (): string => \WConvert\Template\DesignWords::siteLocale(),
         ));
         $container->register(TemplateTransferController::class, static fn (ServiceContainer $c): TemplateTransferController => new TemplateTransferController(
             $c->resolve(PackValidator::class), $c->resolve(TemplateVocabulary::class), $c->resolve(TemplateLibrary::class),
@@ -379,7 +383,7 @@ final class CoreServiceProvider implements ServiceProvider
         $container->register(
             DraftPreview::class,
             static fn (ServiceContainer $c): DraftPreview => new DraftPreview(
-                $c->resolve(OptinRepository::class),
+                $c->lazy(OptinRepository::class),
                 $c->resolve(RuleVocabulary::class)
             )
         );
@@ -408,8 +412,8 @@ final class CoreServiceProvider implements ServiceProvider
         $container->register(
             InlineOptinBlock::class,
             static fn (ServiceContainer $c): InlineOptinBlock => new InlineOptinBlock(
-                $c->resolve(PublishedSet::class),
-                $c->resolve(OptinRepository::class)
+                $c->lazy(PublishedSet::class),
+                $c->lazy(OptinRepository::class)
             )
         );
 
@@ -535,7 +539,8 @@ final class CoreServiceProvider implements ServiceProvider
         );
 
         $container->register(\WConvert\Rest\ProductHealthController::class, static fn (ServiceContainer $c) => new \WConvert\Rest\ProductHealthController($c->resolve(OptinRepository::class)));
-        $container->register(\WConvert\Rest\ProductStatsController::class, static fn (ServiceContainer $c) => new \WConvert\Rest\ProductStatsController(new \WConvert\Stats\ProductStats($c->resolve(Connection::class))));
+        $container->register(\WConvert\Rest\ProductStatsController::class, static fn (ServiceContainer $c) => new \WConvert\Rest\ProductStatsController($c->resolve(\WConvert\Stats\ProductStats::class)));
+        $container->register(\WConvert\Stats\ProductStats::class, static fn (ServiceContainer $c) => new \WConvert\Stats\ProductStats($c->resolve(Connection::class)));
         $container->register(\WConvert\Rest\JourneyStatsController::class, static fn (ServiceContainer $c) => new \WConvert\Rest\JourneyStatsController($c->resolve(Connection::class)));
 
         $container->register(
@@ -704,6 +709,38 @@ final class CoreServiceProvider implements ServiceProvider
             $c->resolve(MonthlyTargets::class)
         ));
 
+        $container->register(\WConvert\Destination\SubmissionDispatcher::class, static fn (ServiceContainer $c) => new \WConvert\Destination\SubmissionDispatcher(
+            $c->resolve(Connection::class),
+            $c->resolve(Queue::class),
+            $c->resolve(DestinationStore::class),
+            $c->resolve(DestinationRegistry::class),
+            $c->resolve(HealthStore::class)
+        ));
+
+        // The weekly summary email reads the same report as Analytics (ADR 0176).
+        $container->register(\WConvert\Report\WeeklySummarySettings::class, static fn (ServiceContainer $c) => new \WConvert\Report\WeeklySummarySettings($c->resolve(OptionStore::class)));
+        $container->register(\WConvert\Report\SummaryMailer::class, static fn () => new \WConvert\Report\WpSummaryMailer());
+        $container->register(\WConvert\Report\WeeklySummaryJob::class, static fn (ServiceContainer $c) => new \WConvert\Report\WeeklySummaryJob(
+            $c->resolve(Dashboard::class),
+            $c->resolve(MilestoneStore::class),
+            $c->resolve(\WConvert\Report\WeeklySummarySettings::class),
+            $c->resolve(\WConvert\Report\SummaryMailer::class)
+        ));
+        $container->register(\WConvert\Rest\ReportController::class, static fn (ServiceContainer $c) => new \WConvert\Rest\ReportController(
+            $c->resolve(\WConvert\Report\WeeklySummarySettings::class),
+            $c->resolve(\WConvert\Report\WeeklySummaryJob::class),
+            $c->resolve(MilestoneStore::class)
+        ));
+
+        // The getting-started checklist and the one redirect after activation (ADR 0176).
+        $container->register(\WConvert\Onboarding\ChecklistDismissal::class, static fn () => new \WConvert\Onboarding\ChecklistDismissal());
+        $container->register(\WConvert\Rest\GettingStartedController::class, static fn (ServiceContainer $c) => new \WConvert\Rest\GettingStartedController(
+            $c->resolve(\WConvert\Onboarding\ChecklistDismissal::class)
+        ));
+        $container->register(\WConvert\Onboarding\FirstRunRedirect::class, static fn (ServiceContainer $c) => new \WConvert\Onboarding\FirstRunRedirect(
+            static fn (): bool => $c->resolve(OptinRepository::class)->names() !== []
+        ));
+
         $container->register(
             RateLimit::class,
             static fn (ServiceContainer $c): RateLimit => new RateLimit($c->resolve(TransientStore::class))
@@ -761,8 +798,10 @@ final class CoreServiceProvider implements ServiceProvider
 
     public function boot(ServiceContainer $container): void
     {
-        (new \WConvert\Stats\ProductStats($container->resolve(Connection::class)))->hooks();
-        add_action(\WConvert\Destination\SubmissionDispatcher::RECOVER, [new \WConvert\Protection\ResourceSendGuard($container->resolve(Connection::class), $container->resolve(\WConvert\Protection\Diagnostics::class)), 'prune']);
+        \WConvert\Stats\ProductStats::hooks($container->lazy(\WConvert\Stats\ProductStats::class));
+        add_action(\WConvert\Destination\SubmissionDispatcher::RECOVER, static function () use ($container): void {
+            (new \WConvert\Protection\ResourceSendGuard($container->resolve(Connection::class), $container->resolve(\WConvert\Protection\Diagnostics::class)))->prune();
+        });
         // A plugin updated by overwriting its directory never fires an
         // activation hook, so the schema has to be able to catch up somewhere
         // other than activation.
@@ -913,12 +952,19 @@ final class CoreServiceProvider implements ServiceProvider
         // dispatch attaches to a capture, which arrives through REST from a
         // visitor's page; the worker attaches to an Action Scheduler hook,
         // which fires from a loopback request that is neither (#4).
-        $container->resolve(PushWorker::class)->hooks();
+        //
+        // Each handler is resolved when its hook fires, as `init`'s are above:
+        // building them here built fourteen services on every visitor page,
+        // for graphs most requests never touch (#395).
+        PushWorker::hooks($container->lazy(PushWorker::class));
+        // Every request: the send fires from a WP-Cron request, which is not admin.
+        \WConvert\Report\WeeklySummaryJob::hooks($container->lazy(\WConvert\Report\WeeklySummaryJob::class));
         \WConvert\Queue\RecentPushHistory::hooks();
-        (new \WConvert\Destination\SubmissionDispatcher(
-            $container->resolve(Connection::class), $container->resolve(\WConvert\Queue\Queue::class),
-            $container->resolve(DestinationStore::class), $container->resolve(DestinationRegistry::class), $container->resolve(HealthStore::class)
-        ))->hooks();
+        \WConvert\Destination\SubmissionDispatcher::hooks($container->lazy(\WConvert\Destination\SubmissionDispatcher::class));
+
+        if (is_admin()) {
+            $container->resolve(\WConvert\Onboarding\FirstRunRedirect::class)->hooks();
+        }
 
         if (!is_admin()) {
             $container->resolve(LoaderEnqueue::class)->hooks();
@@ -929,7 +975,7 @@ final class CoreServiceProvider implements ServiceProvider
             // after that constant became `- 1`, which is how a duplicated
             // fact goes stale. It costs an ordinary page view one capability
             // check and one `isset($_GET[...])`.
-            $container->resolve(InspectorEnqueue::class)->hooks();
+            InspectorEnqueue::hooks($container->lazy(InspectorEnqueue::class));
             $container->resolve(DraftPreview::class)->hooks();
         }
     }
