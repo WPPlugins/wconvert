@@ -1,0 +1,1 @@
+import{j as e}from"./main-BC7kd8U7.js";import{D as t}from"./chunk-BKgVK3vW.js";import"./chunk-BbfoAwTd.js";import"./chunk-BX3mO6jT.js";function s({template:s,displayType:p}){return e.jsx(t,{size:"thumb",displayType:p,source:{live:{template:s}}})}export{s as default};
