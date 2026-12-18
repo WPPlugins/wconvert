@@ -1,0 +1,1 @@
+import{Pa as a}from"./main-CO5hbgV_.js";var e={name:"clock",size:24,node:[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"M12 6v6l4 2",key:"mmk7yg"}]]},m=a(e);export{m as t};

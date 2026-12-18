@@ -1,0 +1,1 @@
+import{Li as a}from"./main-CO5hbgV_.js";var o,r=()=>o??a()?.phoneDefaultCountry??"",t=a=>{o=a};export{t as n,r as t};
